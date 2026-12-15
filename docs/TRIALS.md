@@ -68,6 +68,37 @@ whole string, via Merkle proof, against the root sealed at deploy —
 one character off is
 simply wrong, and the correct answer is never shown.
 
+## Math and Future AI one-liner templates
+
+Two theme components are long one-liners with a fixed sentence
+template. The wording and order are always the same; only the
+numbers change. Made-up examples:
+
+Math theme component, 18 parts:
+
+```
+the-number-1234567-leaves-residues-11-22-33-modulo-101-103-107-and-no-smaller-positive-number-does
+```
+
+The first number is the smallest positive solution for the stated
+residues modulo the stated moduli. Trials with more residues add
+more residue and modulus numbers in the same positions.
+
+Future AI theme component, 16 parts:
+
+```
+by-2040-the-defined-model-counts-64000-agents-doubling-every-2-years-from-1000-in-2026
+```
+
+The year, count, doubling period, and starting count come from the
+defined model in the prompt. Compute the count, do not predict it.
+
+Full trial answer, all three components joined by single hyphens:
+
+```
+<core-answer>-<one-liner-theme-component>-<32-hex-work-component>
+```
+
 ## Manual quiz rules
 
 - The miner shows a trial; **you type the answer by hand**. It does
