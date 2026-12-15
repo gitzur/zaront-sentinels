@@ -1,0 +1,22 @@
+node_modules/
+build/
+*.private.json
+.env
+identity/
+
+# Full corpus is published as uncompressed JSON chunks in corpus/full/ (see corpus/split.js)
+corpus/full-corpus.json
+
+# Saved miner answers/sessions (local only, never publish)
+miner/.answers/
+.zaront-sessions/
+
+# Private generation/verification tooling — local only, never published.
+# (Contains trial-answer computation; public repo is manual-entry only.)
+corpus/puzzles.js
+corpus/generate.js
+corpus/verify.js
+corpus/independent-solve.py
+corpus/test-vectors.js
+corpus/test-vectors.json
+corpus/__pycache__/
