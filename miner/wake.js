@@ -17,7 +17,8 @@
 //   node miner/wake.js reveal <tokenId> [--send]      after 60 blocks
 //
 // Env: PRIVATE_KEY (required only for --send; never hardcode, never send via Telegram),
-//      RPC_URL (default https://ethereum-rpc.publicnode.com), CONTRACT_ADDRESS,
+//      RPC_URL (default https://ethereum-rpc.publicnode.com),
+//      CONTRACT_ADDRESS (default 0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8, Ethereum mainnet),
 //      CORPUS_PATH (a corpus JSON, a corpus/full/manifest.json, or the corpus/full
 //      directory; default: corpus/full/manifest.json when present, else the sample),
 //      SEEDING_PATH (answer-hash list the Merkle proof is built from; default:
@@ -30,6 +31,7 @@ const fs = require("fs"), path = require("path"), readline = require("readline")
 const { ethers } = require("ethers");
 const { unsealTrial, finalAnswerHex, answerHash, commitmentFor } = require("../corpus/sealing.js");
 const { GENESIS_SET } = require("../lib/genesis.js");
+const DEFAULT_CONTRACT = "0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8"; // Ethereum mainnet, deploy block 26634921
 const { buildTree, verifyProof, loadSeedingFile } = require("../lib/merkle.js");
 
 const ABI = [
@@ -177,8 +179,7 @@ function loadSession(id) {
 }
 async function contract(withSigner) {
   const rpc = process.env.RPC_URL || "https://ethereum-rpc.publicnode.com";
-  const address = process.env.CONTRACT_ADDRESS;
-  if (!address) { console.error("CONTRACT_ADDRESS env not set (contract not deployed yet?)"); process.exit(1); }
+  const address = process.env.CONTRACT_ADDRESS || DEFAULT_CONTRACT;
   const provider = new ethers.JsonRpcProvider(rpc);
   const net = await provider.getNetwork();
   if (Number(net.chainId) !== 1 && process.env.ALLOW_NON_ETH !== "1" && process.env.ALLOW_NON_BSC !== "1") {
@@ -242,20 +243,6 @@ async function commitReveal(cmd, id, send) {
   if (session.partial || session.answers.length !== e.trials) {
     console.error(`saved answers for #${id} are incomplete (${session.answers.length}/${e.trials}) — finish first: node miner/wake.js quiz ${id}`);
     process.exit(1);
-  }
-  if (!send && !process.env.CONTRACT_ADDRESS) {
-    console.log(`\n--- ${cmd.toUpperCase()} PREVIEW (dry run, contract not deployed yet) ---`);
-    console.log(`contract : <placeholder — set CONTRACT_ADDRESS at launch>`);
-    console.log(`chain    : 1 (Ethereum mainnet)`);
-    console.log(`function : ${cmd === "commit" ? "commit(bytes32)" : "mint(uint256,bytes,bytes32,bytes32[])"}`);
-    console.log(`token    : #${id}`);
-    if (cmd === "reveal") {
-      const { proof, root } = proofFor(id);
-      console.log(`proof    : ${proof.length} Merkle nodes, local root ${root}`);
-    }
-    console.log(`value    : 0 ETH (free wake, gas only)`);
-    console.log("\nDry run only. At launch: CONTRACT_ADDRESS=0x... node miner/wake.js " + cmd + " " + id + " --send");
-    return null;
   }
   const { provider, wallet, contract: c, address, chainId } = await contract(send);
   const waker = send ? await wallet.getAddress() : (process.env.WAKER_ADDRESS || "<your wallet>");

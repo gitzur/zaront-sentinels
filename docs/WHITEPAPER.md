@@ -65,8 +65,7 @@ may work, in any order, until the wall is lit.
 ## VII. What Zaront Can and Cannot Do
 
 Zaront keeps the genesis reserve of 333 and receives 5% creator
-earnings on secondary sales, enforced on marketplaces that honour the
-transfer validator. That is the whole of it.
+earnings on secondary sales. That is the whole of it.
 
 Once the corpus is sealed onchain, Zaront cannot change an answer, cannot
 add a sentinel, cannot wake one without solving, and cannot close the
@@ -108,9 +107,8 @@ decoration and record-keeping around the wall.
 **Is waking free?** Yes. The wake carries 0 ETH; only network gas is
 paid, for commit and for reveal.
 
-**Will sentinels appear on marketplaces?** On Ethereum mainnet,
-marketplaces index the collection after deploy
-and the first mint. Testnet rehearsals do not appear, which is normal.
+**Will sentinels appear on marketplaces?** The collection is live
+on Ethereum mainnet. Marketplaces index it from the contract.
 
 **Why no mint button on the site?** The miner is the only claim path.
 The wall is for looking; the quiz is for waking. A page asking you to
@@ -125,8 +123,7 @@ text, checked by hash. Work however you choose; the miner takes typed
 answers only.
 
 **What does 5% apply to?** Secondary sales, as creator earnings —
-never to waking. Enforcement follows the transfer-validator switch-on
-after mainnet deploy; before that it is a signal.
+never to waking.
 
 ## XI. When Something Fails
 
@@ -160,12 +157,13 @@ after mainnet deploy; before that it is a signal.
 
 ## XIII. The Record
 
-Ethereum mainnet (chain 1) is the launch chain; Sepolia (11155111)
-is the rehearsal chain. Neither contract is deployed yet. Corpus hash
+Ethereum mainnet (chain 1) is live. Contract
+`0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8`. Renderer
+`0xAAA545F97568a9De9EA040780b572015B238225a`. Deploy block 26634921.
+Corpus hash
 `0xb57915681f10f1939c729027dc12a8e475b1ad73603c25cdbd392b173f321313`.
-The wall stands at zarontsentinels.fun. Contract addresses join this
-record at deploy; trust no address that is not written here or in the
-README.
+The wall stands at zarontsentinels.fun. Trust no address that is not
+written here or in the README.
 
 ## XIV. No Promise
 

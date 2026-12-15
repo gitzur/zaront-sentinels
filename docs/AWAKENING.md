@@ -37,24 +37,21 @@ wake a sentinel is not ours.
 No wallet is needed to look around or to take the quiz. The wallet
 only enters at commit and reveal.
 
-## Practice on testnet first
+## Live on Ethereum mainnet
 
-> **STATUS — SEPOLIA REHEARSAL LIVE, MAINNET NOT DEPLOYED YET**
+> **STATUS — ETHEREUM MAINNET LIVE**
 >
 > | | |
 > |---|---|
-> | Launch chain | Ethereum mainnet (chain 1), not deployed yet |
-> | Rehearsal | Sepolia (chain 11155111), live |
-> | Sepolia contract | `0x278947A49f34ad3f1A891D629cA1c56DDF9E087A` |
-> | Sepolia renderer | `0xD78c4643508C89Af3d72055F55475CF2d784Fa82` |
-> | Mainnet contract | Lands here and in the README at launch |
+> | Launch chain | Ethereum mainnet (chain 1), live |
+> | Contract | `0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8` |
+> | Renderer | `0xAAA545F97568a9De9EA040780b572015B238225a` |
+> | Deploy block | `26634921` |
 >
-> The Sepolia contract is a rehearsal only. Its tokens have no mainnet
-> value. Never trust a Zaront contract address that is not listed in
-> the [README](../README.md) or on the site.
+> Never trust a Zaront contract address that is not listed in the
+> [README](../README.md) or on the site.
 
-Testnet sentinels are rehearsal only. Waking one there proves your
-setup works; it does not reserve anything on mainnet.
+Waking happens on Ethereum mainnet through the miner below.
 
 ## Step by step: first wake
 
@@ -97,18 +94,16 @@ What the trials look like: [TRIALS.md](TRIALS.md).
 Bash:
 
 ```bash
-export RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
-export CONTRACT_ADDRESS=<Sepolia rehearsal address from the README status table>
-export ALLOW_NON_ETH=1                  # Sepolia only; drop on mainnet
+export RPC_URL=https://ethereum-rpc.publicnode.com
+export CONTRACT_ADDRESS=0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8
 export PRIVATE_KEY=<your wallet key>    # environment only, never in chat
 ```
 
 PowerShell:
 
 ```powershell
-$env:RPC_URL="https://ethereum-sepolia-rpc.publicnode.com"
-$env:CONTRACT_ADDRESS="<Sepolia rehearsal address from the README status table>"
-$env:ALLOW_NON_ETH="1"
+$env:RPC_URL="https://ethereum-rpc.publicnode.com"
+$env:CONTRACT_ADDRESS="0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8"
 $env:PRIVATE_KEY="<your wallet key>"
 ```
 

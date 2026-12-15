@@ -1,11 +1,12 @@
-# ZARONT SENTINELS — Sepolia rehearsal, then Ethereum mainnet
+# ZARONT SENTINELS — rehearsal record and mainnet launch
 
-## Status (2026-12-14)
+## Status (2026-12-15)
 
-Ethereum mainnet (chain **1**) is the launch chain. Sepolia
-(chain **11155111**) is the rehearsal chain. **Neither contract is
-deployed yet** — this file is the plan, and every deploy still needs
-a preview and Ifti's explicit yes before anything is sent.
+**Ethereum mainnet is live.** Contract `0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8`,
+renderer `0xAAA545F97568a9De9EA040780b572015B238225a`, chain **1**, deploy block
+26634921, genesis 333 minted, mint open, royalty 5% (500 bps).
+Sepolia (chain **11155111**) was the rehearsal chain. The plan below
+is kept as the launch record.
 
 The previous testnet rehearsal on the old chain was retired on
 2026-12-14 when the launch chain changed to Ethereum. Its addresses
@@ -33,12 +34,10 @@ rehearsal (2026-12-14) used the old design that seeded every hash
 into storage and measured ~720M gas for the sequence. That contract
 is superseded; the rehearsal below redeploys the Merkle design.
 
-Royalty validator: the canonical CreatorTokenTransferValidator
-`0x721C008fdff27BF06E7E123956E2Fe03B63342e3` has code on both
-Ethereum mainnet and Sepolia (verified 2026-12-14). Enforcement
-still switches on only after mainnet deploy: set the validator,
-configure the collection policy, enable enforced earnings in
-marketplace settings. Until then 5% is a signal.
+Royalty: 5% (500 bps) signalled by `royaltyInfo`. The transfer
+validator is not set yet; enforcement switch-on through OpenSea
+Studio creator earnings is pending by the owner. Until then 5% is
+a signal marketplaces may honour or ignore.
 
 ## Gas estimate (labelled estimate)
 

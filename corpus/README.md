@@ -3,8 +3,7 @@
 **Corpus v3 (2026-12-13) supersedes earlier corpora. Old answers are
 invalid. Supply 6,666; genesis 333 random IDs from 1–6621 (no
 Praetor/Archon); 6,333 trial tokens. Corpus hash: `0xb57915681f10f1939c729027dc12a8e475b1ad73603c25cdbd392b173f321313`.
-Ethereum is the launch chain (Sepolia rehearsal first);
-no contract is deployed yet.**
+Ethereum mainnet is live: contract `0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8` (chain 1, deploy block 26634921).**
 
 ## Files
 

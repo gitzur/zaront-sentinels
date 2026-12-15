@@ -779,7 +779,8 @@
   }
   function liveData() {
     var badge = document.getElementById("sampleBadge");
-    if (cfg.chainId === 11155111) badge.textContent = "SEPOLIA REHEARSAL · LIVE CONTRACT";
+    if (cfg.chainId === 1) badge.textContent = "ETHEREUM MAINNET · LIVE CONTRACT";
+    else if (cfg.chainId === 11155111) badge.textContent = "SEPOLIA REHEARSAL · LIVE CONTRACT";
     else badge.style.display = "none";
     var TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
     // Counters come from eth_call (totalMinted = genesisMinted + awakenedCount),

@@ -8,9 +8,8 @@ three steps: **commit** a sealed promise, **wait 60 blocks**,
 First time here? [AWAKENING.md](AWAKENING.md) walks the whole
 path. Still solving? [TRIALS.md](TRIALS.md).
 
-> **STATUS — SEPOLIA REHEARSAL LIVE, MAINNET NOT DEPLOYED YET.**
-> Sepolia contract: `0x278947A49f34ad3f1A891D629cA1c56DDF9E087A`.
-> Mainnet (chain 1) values replace the rehearsal values at launch.
+> **STATUS — ETHEREUM MAINNET LIVE.**
+> Contract: `0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8` (chain 1, deploy block 26634921).
 > Never trust a contract address from anywhere else.
 
 ## Environment setup
@@ -22,24 +21,21 @@ ever. Use a dedicated wallet for waking.
 Bash:
 
 ```bash
-export RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
-export CONTRACT_ADDRESS=<Sepolia rehearsal address from the README status table>
-export ALLOW_NON_ETH=1                  # Sepolia only; drop on mainnet
+export RPC_URL=https://ethereum-rpc.publicnode.com
+export CONTRACT_ADDRESS=0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8
 export PRIVATE_KEY=<your wallet key>    # environment only, never in chat
 ```
 
 PowerShell:
 
 ```powershell
-$env:RPC_URL="https://ethereum-sepolia-rpc.publicnode.com"
-$env:CONTRACT_ADDRESS="<Sepolia rehearsal address from the README status table>"
-$env:ALLOW_NON_ETH="1"
+$env:RPC_URL="https://ethereum-rpc.publicnode.com"
+$env:CONTRACT_ADDRESS="0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8"
 $env:PRIVATE_KEY="<your wallet key>"
 ```
 
-On mainnet the shape is the same: an Ethereum (chain 1) RPC, the
-mainnet contract address from the README status table, and no
-`ALLOW_NON_ETH`.
+That is the mainnet shape: an Ethereum (chain 1) RPC and the
+contract address above. No `ALLOW_NON_ETH`.
 
 ## The three steps
 
@@ -103,7 +99,7 @@ environment.
 | Reveal reverts "wrong answer or proof" | Wrong answer, or `CONTRACT_ADDRESS` points at an old or other deployment whose sealed root differs | Check the answer; set `CONTRACT_ADDRESS` to the address in the README status table, redo commit, wait 60, reveal |
 | Reveal reverts, token already awake | Someone revealed first | Pick another sentinel; your commit cost gas only |
 | Reveal too early | 60-block wait not finished | Wait for the reveal block the miner printed |
-| Miner refuses chain | RPC chain is not 1 and `ALLOW_NON_ETH` unset | Mainnet: use an Ethereum RPC. Sepolia rehearsal: set `ALLOW_NON_ETH=1` |
+| Miner refuses chain | RPC chain is not 1 and `ALLOW_NON_ETH` unset | Use an Ethereum mainnet RPC |
 | "PRIVATE_KEY env not set" | Key not in environment | Export it in your shell only — never paste it in chat, issues, or code |
 | Chunk hash mismatch in miner | Corrupted or partial clone | Re-clone; the miner refuses unverified chunks on purpose |
 | Site counters look stale | RPC read failed; the site shows last real state, never invented numbers | Refresh; counters come from contract reads, not a database |

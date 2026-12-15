@@ -17,19 +17,17 @@
 
 </div>
 
-> **SEPOLIA REHEARSAL LIVE. ETHEREUM MAINNET NOT DEPLOYED YET.**
+> **ETHEREUM MAINNET LIVE.**
 >
 > | | |
 > |---|---|
-> | rehearsal contract | [`0x278947A49f34ad3f1A891D629cA1c56DDF9E087A`](https://sepolia.etherscan.io/address/0x278947A49f34ad3f1A891D629cA1c56DDF9E087A) |
-> | renderer | [`0xD78c4643508C89Af3d72055F55475CF2d784Fa82`](https://sepolia.etherscan.io/address/0xD78c4643508C89Af3d72055F55475CF2d784Fa82) |
-> | chain id | `11155111` |
-> | deploy block | `12338933` |
-> | mainnet contract | lands here at launch |
+> | contract | [`0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8`](https://etherscan.io/address/0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8) |
+> | renderer | [`0xAAA545F97568a9De9EA040780b572015B238225a`](https://etherscan.io/address/0xAAA545F97568a9De9EA040780b572015B238225a) |
+> | chain id | `1` |
+> | deploy block | `26634921` |
 >
 > Never trust a Zaront contract address that is not listed here or on
-> the site. Sepolia tokens are rehearsal only and carry no mainnet value.
-
+> the site.
 ---
 
 ## Wake one
@@ -53,12 +51,11 @@ Wrong means try again. Correct unseals the next trial. Progress saves
 locally and resumes.
 
 <details>
-<summary><b>Wake it on Sepolia rehearsal</b></summary>
+<summary><b>Wake it on Ethereum mainnet</b></summary>
 
 ```bash
-export RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
-export CONTRACT_ADDRESS=0x278947A49f34ad3f1A891D629cA1c56DDF9E087A
-export ALLOW_NON_ETH=1
+export RPC_URL=https://ethereum-rpc.publicnode.com
+export CONTRACT_ADDRESS=0x58Aa6Cf7Ea6FB6def0B3a3929Dd4bE4EA1489FE8
 export PRIVATE_KEY=<your wallet key, environment only>
 
 node miner/wake.js commit 100 --send    # sealed promise, answer hidden
@@ -140,9 +137,7 @@ before sealing, with independent spot-checks on top.
 - `contracts/SentinelRenderer.sol`: onchain art and metadata.
 
 Creator fee is fixed at 5% (500 bps) and cannot be raised.
-`royaltyInfo` signals it. Enforcement switches on after mainnet deploy
-through the ERC721-C validator, collection policy, and marketplace
-settings. Until then, 5% is a signal marketplaces may honour or ignore.
+`royaltyInfo` signals it.
 
 ## FAQ
 
@@ -194,8 +189,7 @@ npm test
   There is no token and no yield.
 - Every trial is public from day one. Someone else may be working
   on the same sentinel right now.
-- Creator fee enforcement depends on the ERC721-C switch-on and
-  marketplace support.
+- Creator fee collection depends on marketplace support.
 - The contract is unaudited.
 
 ## License
