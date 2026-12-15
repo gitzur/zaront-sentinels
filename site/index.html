@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZARONT SENTINELS · 6,666 sealed on Ethereum</title>
+<meta name="description" content="6,666 armored robot sentinels sealed on Ethereum. Pass the trials. Wake a guard. Free, gas only.">
+<link rel="canonical" href="https://www.zarontsentinels.fun/">
+<meta property="og:url" content="https://www.zarontsentinels.fun/">
+<meta property="og:title" content="ZARONT SENTINELS · 6,666 sealed on Ethereum">
+<meta property="og:description" content="6,666 armored robot sentinels sealed on Ethereum. Pass the trials. Wake a guard. Free, gas only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080b'/%3E%3Crect x='9' y='12' width='14' height='3' fill='%23f5c542'/%3E%3Crect x='14' y='22' width='4' height='4' fill='%23f5c542'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="heroBg" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="wordmark">ZARONT</span>
+      <span class="sample-badge" id="sampleBadge">ETHEREUM · NOT DEPLOYED YET</span>
+      <span class="hero-chain" id="heroChain">ETHEREUM MAINNET</span>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">6,666 SEALED ON ETHEREUM</p>
+        <h1>ZARONT<br><span>SENTINELS</span></h1>
+        <p class="tagline">Pass the trials. Wake a guard.</p>
+        <p class="hero-facts">6,333 behind sealed trials · 333 genesis reserve<br>Free wake, gas only. All open day one. No sale. No list.</p>
+        <p class="hero-miner"><span>$</span> node miner/wake.js show &lt;id&gt; <button type="button" id="heroCopy" data-label="COPY">COPY</button></p>
+        <nav class="hero-links">
+          <a href="#wall">The Wall</a>
+          <a href="#ranks">Ranks</a>
+          <a href="#wake">How to Wake</a>
+          <a href="whitepaper.html">Whitepaper</a>
+          <a href="https://x.com" target="_blank" rel="noopener">X</a>
+          <a id="openseaLinkHero" href="https://opensea.io" target="_blank" rel="noopener">OpenSea</a>
+        </nav>
+      </div>
+
+      <div class="hero-stage">
+        <canvas id="heroFace" width="512" height="512" aria-label="An Archon sentinel, visor lit"></canvas>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <span class="hero-stage-label" id="heroStageLabel">ARCHON · #6666 · 4 TRIALS</span><span class="hero-stage-hint">SELECT THE FACE · ANOTHER RANK STANDS WATCH</span>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="counters">
+        <div><span class="num" id="cSupply">6,666</span><span class="lbl">TOTAL SUPPLY</span></div>
+        <div><span class="num" id="cAwake">·</span><span class="lbl">AWAKE</span></div>
+        <div><span class="num" id="cSealed">·</span><span class="lbl">BEHIND TRIALS</span></div>
+        <div><span class="num">333</span><span class="lbl">SEALED AT GENESIS</span></div>
+        <div><span class="num gold" id="cArchons">·</span><span class="lbl">ARCHONS LEFT</span></div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+    </div>
+
+    <a class="scroll-cue" href="#wall" aria-label="Scroll to the Vault Wall">
+      <span>THE VAULT WALL</span><i aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+</header>
+
+<main>
+<section id="wall" class="reveal">
+  <p class="kicker">I · EVERY FACE, ONE WALL</p>
+  <h2>THE VAULT WALL</h2>
+  <p class="section-sub">Dark is sealed. Lit is awake. <span class="legend-dot"></span> Gold corner = sealed at genesis (333).<br>Select any sentinel.</p>
+  <div class="wall-controls">
+    <input id="searchId" type="number" min="1" max="6666" inputmode="numeric" placeholder="Search #id · try 6666" aria-label="Search sentinel by number">
+    <button type="button" id="searchGo">GO</button>
+    <span id="searchError" class="search-error" role="alert"></span>
+    <select id="filterRank"><option value="">All ranks</option></select>
+    <select id="filterStatus">
+      <option value="">Sealed + awake</option><option value="sealed">Sealed only</option><option value="awake">Awake only</option>
+    </select>
+  </div>
+  <div id="bands"></div>
+</section>
+
+<aside id="detail" class="detail hidden" role="dialog" aria-modal="true" aria-label="Sentinel detail">
+  <div class="detail-panel">
+    <button id="detailClose" aria-label="Close">×<small>ESC</small></button>
+    <div class="detail-art-col">
+      <div id="detailArt"></div>
+      <div id="detailPlate" class="detail-plate"></div>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</aside>
+<div id="detailScrim" class="scrim hidden"></div>
+
+<section id="ranks" class="reveal">
+  <p class="kicker">II · NINE RANKS</p>
+  <h2>THE LADDER</h2>
+  <p class="section-sub">Higher rank, fewer faces, more trials.</p>
+  <div id="rankTable"></div>
+</section>
+
+<section id="wake" class="reveal">
+  <p class="kicker">III · NO SALE. NO LIST.</p>
+  <h2>HOW TO WAKE</h2>
+  <div class="steps">
+    <div><span class="step-num">I</span><h3>Pick a sentinel</h3><p>Any of the 6,333 · all open day one.</p></div>
+    <div><span class="step-num">II</span><h3>Solve its trials</h3><p>1–4 sealed trials, rising by rank. One exact answer.</p></div>
+    <div><span class="step-num">III</span><h3>Commit. Wait. Reveal.</h3><p>Sixty blocks between promise and proof. Free wake · gas only.</p></div>
+  </div>
+  <div class="terminal">
+    <div class="term-head"><span></span><span></span><span></span><em>miner · wake.js</em></div>
+    <pre class="cli"><code><span class="p">$</span> node miner/wake.js show &lt;id&gt;
+<span class="p">$</span> node miner/wake.js quiz 6666
+<span class="p">$</span> node miner/wake.js commit 6666 --send
+<span class="c"># wait 60 blocks · nobody can steal your answer</span>
+<span class="p">$</span> node miner/wake.js reveal 6666 --send</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-mark">ZARONT SENTINELS</div>
+  <nav>
+    <a href="https://x.com" target="_blank" rel="noopener">X</a>
+    <a id="openseaLink" href="https://opensea.io" target="_blank" rel="noopener">OpenSea</a>
+    <a id="ghLink" href="https://github.com/gitzur/zaront-sentinels" target="_blank" rel="noopener">GitHub</a>
+    <a href="whitepaper.html">Whitepaper</a>
+    <a href="#wall">The Wall</a>
+  </nav>
+  <span class="foot-chain">ETHEREUM MAINNET · FREE WAKE · GAS ONLY</span>
+  <span class="foot-legal">© 2026 Zaront Sentinels · Art and proof of work · nothing more is promised.</span>
+  <a class="foot-top" href="#wall">BACK TO THE WALL ↑</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="genesis-ids.js"></script>
+<script src="sentinel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
